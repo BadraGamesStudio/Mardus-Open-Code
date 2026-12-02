@@ -1,0 +1,22 @@
+{
+  "name": "Mardus",
+  "short_name": "Mardus",
+  "description": "AI workspace with integrated browser, agent tools, voice, and projects.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/favicon.png",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "assets/favicon.png",
+      "sizes": "512x512",
+      "type": "image/jpeg"
+    }
+  ]
+}
