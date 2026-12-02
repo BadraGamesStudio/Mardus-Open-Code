@@ -45,8 +45,6 @@ from html.parser import HTMLParser
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from pathlib import Path
 
-from harness_protocol import HARNESS, HarnessError, PROTOCOL_VERSION
-
 APP_NAME = "Mardus Code"
 APP_VERSION = "2.1.0"
 DEFAULT_PORT = 8787
@@ -938,7 +936,7 @@ def html_to_text(markup: str) -> str:
 
 
 def assert_public_url(url: str) -> None:
-    """Harness-style SSRF guard: never fetch private or loopback destinations."""
+    """Block private or loopback destinations from web requests."""
     host = (urllib.parse.urlparse(url).hostname or "").lower()
     if not host:
         raise ValueError("URL has no host.")
@@ -1264,7 +1262,7 @@ def load_settings() -> dict:
 
 
 def save_settings(data: dict) -> dict:
-    """Local credential store (Harness credentials-local pattern)."""
+    """Store credentials in the local application settings file."""
     current = load_settings()
     current.update(data)
     try:
@@ -1922,36 +1920,6 @@ STATIC_MIME = {
 }
 
 
-def register_harness_tools():
-    """Bind the ported Harness tool specs to this engine's real implementations."""
-    HARNESS.register("system_info", lambda a: system_info())
-    HARNESS.register("fs_list", lambda a: fs_list(str(a.get("path") or "")))
-    HARNESS.register("fs_read", lambda a: fs_read(
-        str(a.get("path") or ""), int(a.get("max_bytes") or 400000)))
-    HARNESS.register("fs_write", lambda a: fs_write(
-        str(a.get("path") or ""), str(a.get("content") or ""), bool(a.get("append"))))
-    HARNESS.register("run_command", lambda a: run_capture(
-        str(a.get("command") or ""), str(a.get("shell") or default_shell()),
-        Path(os.getcwd()), int(a.get("timeout") or 120)))
-    HARNESS.register("run_python", lambda a: run_program(
-        python_command() + ["-c", str(a.get("code") or "")],
-        Path(os.getcwd()), int(a.get("timeout") or 120)))
-    HARNESS.register("web_search", lambda a: web_search(
-        str(a.get("query") or ""), int(a.get("limit") or 8)))
-    HARNESS.register("web_fetch", lambda a: web_fetch_url(str(a.get("url") or "")))
-    HARNESS.register("browser_page", lambda a: {
-        "url": str(a.get("url") or ""), "html": browser_page(str(a.get("url") or ""))
-    })
-    HARNESS.register("open_url", lambda a: {
-        "browser": open_external_url(str(a.get("url") or ""))
-    })
-    HARNESS.register("screen_capture", lambda a: capture_screen(save=False))
-    HARNESS.emit("ready", {"protocol": PROTOCOL_VERSION, "tools": len(HARNESS.list_tools())})
-
-
-register_harness_tools()
-
-
 class Handler(BaseHTTPRequestHandler):
     server_version = f"MardusCode/{APP_VERSION}"
     protocol_version = "HTTP/1.1"
@@ -2153,10 +2121,6 @@ class Handler(BaseHTTPRequestHandler):
                 self.send_text(
                     "<div style='font:14px sans-serif;color:#b91c1c;padding:20px'>Could not load page: " +
                     html.escape(str(exc)) + "</div>", mime="text/html; charset=utf-8")
-        elif route == "/api/harness/tools":
-            self.send_json({"protocol": PROTOCOL_VERSION, "tools": HARNESS.list_tools()})
-        elif route == "/api/harness/events":
-            self.send_json({"events": HARNESS.snapshot()})
         elif route == "/api/settings":
             self.send_json(masked_ai_settings())
         else:
@@ -2164,18 +2128,6 @@ class Handler(BaseHTTPRequestHandler):
 
     # ---------------- POST endpoints ----------------
     def handle_post_api(self, route: str):
-        if route == "/api/harness/rpc":
-            msg = self.read_json()
-            try:
-                result = HARNESS.dispatch(msg)
-                self.send_json({"jsonrpc": "2.0", "id": msg.get("id"), "result": result})
-            except HarnessError as exc:
-                self.send_json({
-                    "jsonrpc": "2.0", "id": msg.get("id"),
-                    "error": {"code": exc.code, "message": exc.message, "data": exc.data},
-                })
-            return
-
         if route == "/api/settings":
             data = self.read_json()
             current = load_settings()

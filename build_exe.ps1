@@ -53,8 +53,6 @@ python -m PyInstaller `
     --name "MardusCode" `
     --icon "app\favicon.ico" `
     --add-data "app;app" `
-    --add-data "harness-reference;harness-reference" `
-    --hidden-import "harness_protocol" `
     --version-file "version_info.txt" `
     mardus_code_app.py
 

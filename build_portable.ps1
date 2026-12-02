@@ -21,8 +21,6 @@ python -m PyInstaller `
     --name "MardusCodeEngine" `
     --icon "app\favicon.ico" `
     --add-data "app;app" `
-    --add-data "harness-reference;harness-reference" `
-    --hidden-import "harness_protocol" `
     --hidden-import "edge_tts" `
     --collect-submodules "edge_tts" `
     --version-file "version_info.txt" `
