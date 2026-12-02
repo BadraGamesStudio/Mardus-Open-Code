@@ -1,0 +1,13 @@
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.env
+.env.*
+settings.json
+dist/
+build/
+dist-electron/
+node_modules/
+*.log
+
