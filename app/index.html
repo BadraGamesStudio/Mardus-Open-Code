@@ -107,7 +107,7 @@
                     </svg>
                     <span>Recherche web</span>
                 </a>
-                <a href="#" class="nav-item" id="tasksNavBtn" title="Tâches, outils et événements Harness">
+                <a href="#" class="nav-item" id="tasksNavBtn" title="System information">
                     <svg viewBox="0 0 24 24" width="16" height="16" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                         <path d="M9 11l3 3L22 4"></path>
                         <path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"></path>
@@ -426,13 +426,6 @@
                             </svg>
                             <span>Screen</span>
                         </button>
-                        <button class="wb-tab" data-wb-tab="harness">
-                            <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                                <path d="M12 2l2.4 5.3 5.6.6-4.2 3.8 1.2 5.5L12 14.5 7 17.2l1.2-5.5L4 7.9l5.6-.6L12 2z"></path>
-                                <line x1="5" y1="20" x2="19" y2="20"></line>
-                            </svg>
-                            <span>Harness</span>
-                        </button>
                         <button class="wb-tab" data-wb-tab="system">
                             <svg viewBox="0 0 24 24" width="15" height="15" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                                 <rect x="4" y="4" width="16" height="16" rx="2"></rect>
@@ -559,41 +552,6 @@ print("Python", sys.version.split()[0], "on", platform.system())</textarea>
                         </div>
                     </div>
 
-                    <!-- HARNESS (DeepSeek Harness tool protocol ported to Python) -->
-                    <div class="wb-panel" id="wbPanelHarness">
-                        <div class="hz-toolbar">
-                            <button class="wb-btn" id="hzRefreshBtn">Refresh tools</button>
-                            <button class="wb-btn" id="hzEventsBtn">Refresh events</button>
-                            <span class="hz-meta">Harness protocol - typed tools, policy, events, cancellation</span>
-                        </div>
-                        <div class="hz-body">
-                            <div class="hz-left">
-                                <div class="hz-section-title">Available tools</div>
-                                <div class="hz-tools" id="hzTools">Loading...</div>
-                            </div>
-                            <div class="hz-right">
-                                <div class="hz-section-title">JSON-RPC request</div>
-                                <textarea id="hzRequest" class="code-editor hz-request" spellcheck="false">{"jsonrpc":"2.0","id":"1","method":"tools/call","params":{"name":"system_info","arguments":{},"confirmed":true}}</textarea>
-                                <button class="wb-btn primary" id="hzSendBtn">Send request</button>
-                                <div class="hz-section-title">Response</div>
-                                <pre id="hzResponse" class="hz-output">Ready.</pre>
-                                <div class="hz-section-title">Recent events</div>
-                                <pre id="hzEvents" class="hz-output hz-events">No events yet.</pre>
-                            </div>
-                        </div>
-                        <div class="hz-settings">
-                            <select id="hzProvider" class="hz-select" title="Active AI provider">
-                                <option value="google">Google AI Studio</option>
-                                <option value="groq">Groq</option>
-                            </select>
-                            <input id="hzApiKey" type="password" placeholder="API key (blank = keep current)" spellcheck="false">
-                            <input id="hzApiBase" placeholder="https://generativelanguage.googleapis.com/v1beta/openai" spellcheck="false">
-                            <input id="hzModel" placeholder="gemini-3.1-flash-lite" spellcheck="false">
-                            <button class="wb-btn" id="hzSaveSettings">Save credentials</button>
-                            <span class="hz-meta" id="hzSettingsStatus"></span>
-                        </div>
-                    </div>
-
                     <!-- SYSTEM -->
                     <div class="wb-panel" id="wbPanelSystem">
                         <div class="sys-toolbar">
@@ -611,7 +569,7 @@ print("Python", sys.version.split()[0], "on", platform.system())</textarea>
                 </div>
             </section>
 
-            <!-- Signature DeepSeek Floating Input Area -->
+            <!-- Mardus floating input area -->
             <div class="input-section">
                 <!-- Attachments preview bar -->
                 <div class="attachments-preview-bar" id="attachmentsPreview" style="display: none;"></div>
@@ -994,7 +952,6 @@ print("Python", sys.version.split()[0], "on", platform.system())</textarea>
                 <div class="plugin-item"><div class="plugin-info"><h4>Terminal</h4><p>Run shell commands on this PC.</p></div><label class="switch"><input type="checkbox" id="pluginTerminal" checked><span class="slider"></span></label></div>
                 <div class="plugin-item"><div class="plugin-info"><h4>Python</h4><p>Run Python code and scripts.</p></div><label class="switch"><input type="checkbox" id="pluginPython" checked><span class="slider"></span></label></div>
                 <div class="plugin-item"><div class="plugin-info"><h4>Files & Project</h4><p>Read, write, search and manage files.</p></div><label class="switch"><input type="checkbox" id="pluginFiles" checked><span class="slider"></span></label></div>
-                <div class="plugin-item"><div class="plugin-info"><h4>Harness Tools</h4><p>Typed tool protocol, JSON-RPC, events and approvals.</p></div><label class="switch"><input type="checkbox" id="pluginHarness" checked><span class="slider"></span></label></div>
                 <div class="plugin-item"><div class="plugin-info"><h4>Live Code Preview</h4><p>Render generated HTML/CSS/JS.</p></div><label class="switch"><input type="checkbox" id="pluginCodeCheck" checked><span class="slider"></span></label></div>
             </div>
         </div>

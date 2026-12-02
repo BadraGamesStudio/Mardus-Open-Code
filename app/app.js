@@ -19,7 +19,7 @@ const state = {
     provider: 'groq',
     effort: 'medium',
     mode: 'chat',
-    plugins: { webSearch: true, browser: true, terminal: true, python: true, files: true, harness: true, preview: true },
+    plugins: { webSearch: true, browser: true, terminal: true, python: true, files: true, preview: true },
     isStreaming: false,
     activeChatId: null,
     chats: [],
@@ -170,7 +170,7 @@ function savePlugins() {
 function syncPluginUI() {
     const map = {
         pluginWebSearch: 'webSearch', pluginBrowser: 'browser', pluginTerminal: 'terminal',
-        pluginPython: 'python', pluginFiles: 'files', pluginHarness: 'harness', pluginCodeCheck: 'preview'
+        pluginPython: 'python', pluginFiles: 'files', pluginCodeCheck: 'preview'
     };
     Object.entries(map).forEach(([id, key]) => {
         const el = document.getElementById(id);
@@ -1103,7 +1103,7 @@ async function generateAiResponse(chat) {
             });
         });
 
-        // Harness-style origin-bound credentials: in the desktop app the API key
+        // API keys are sent only to the configured provider from the desktop app.
         // stays in the local engine, never in page JavaScript.
         const useEngine = !!(typeof window !== 'undefined' && window.MARDRUS_DESKTOP &&
             window.MARDRUS_TOKEN && !String(window.MARDRUS_TOKEN).startsWith('__'));
@@ -1997,9 +1997,7 @@ function initHeroUI() {
 
     const heroModel = document.getElementById('heroModelBtn');
     if (heroModel) heroModel.addEventListener('click', () => {
-        if (typeof toggleWorkbench === 'function') toggleWorkbench(true);
-        if (typeof switchWbTab === 'function') switchWbTab('harness');
-        showToast('Choose Groq or Google in the header, or save a key in the Harness tab.');
+        showToast('Choose an AI provider from the model menu in the header.');
     });
 
     const heroWorkspace = document.getElementById('heroWorkspaceBtn');
@@ -2025,7 +2023,7 @@ function initHeroUI() {
     const heroTasks = document.getElementById('heroTasksBtn');
     if (heroTasks) heroTasks.addEventListener('click', () => {
         if (typeof toggleWorkbench === 'function') toggleWorkbench(true);
-        if (typeof switchWbTab === 'function') switchWbTab('harness');
+        if (typeof switchWbTab === 'function') switchWbTab('system');
     });
 
     // Sidebar search / filter / web shortcuts
@@ -2057,7 +2055,7 @@ function initHeroUI() {
     if (tasksNav) tasksNav.addEventListener('click', (e) => {
         e.preventDefault();
         if (typeof toggleWorkbench === 'function') toggleWorkbench(true);
-        if (typeof switchWbTab === 'function') switchWbTab('harness');
+        if (typeof switchWbTab === 'function') switchWbTab('system');
     });
 
     if (typeof initWindowChrome === 'function') initWindowChrome();
